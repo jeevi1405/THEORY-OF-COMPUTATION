@@ -1,0 +1,1037 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>LANGUAGE LAB — The Closure Observatory | RL & CFG Verification</title>
+  <meta name="description" content="Automated Closure Property Verification Tool Based on Regular Languages and Context-Free Grammars. An interactive formal languages laboratory for Theory of Computation.">
+  <link rel="icon" type="image/svg+xml" href="assets/images/logo.svg">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/responsive.css">
+</head>
+<body>
+
+  <!-- Top Navigation Bar -->
+  <header class="observatory-navbar">
+    <div class="brand-wrapper" onclick="App.navigateTo('home')">
+      <div class="brand-glyph">
+        <div class="brand-glyph-inner"></div>
+      </div>
+      <div class="brand-text">
+        <span class="brand-title">LANGUAGE<span class="brand-highlight">LAB</span></span>
+        <span class="brand-subtitle">THE CLOSURE OBSERVATORY</span>
+      </div>
+    </div>
+
+    <ul class="nav-menu" id="nav-menu">
+      <li><a class="nav-link active" data-view="home"><span class="nav-icon">⬡</span> Home</a></li>
+      <li><a class="nav-link" data-view="rl-lab"><span class="nav-icon">⚙</span> RL Lab</a></li>
+      <li><a class="nav-link" data-view="visualizer"><span class="nav-icon">✦</span> Visualizer Studio</a></li>
+      <li><a class="nav-link" data-view="cfg-lab"><span class="nav-icon">☵</span> CFG Lab</a></li>
+      <li><a class="nav-link" data-view="counterexamples"><span class="nav-icon">⚠</span> Counterexamples</a></li>
+      <li><a class="nav-link" data-view="learn"><span class="nav-icon">📖</span> Learning Center</a></li>
+      <li><a class="nav-link" data-view="about"><span class="nav-icon">ⓘ</span> About Project</a></li>
+    </ul>
+
+    <div class="nav-actions">
+      <button type="button" class="btn-dashboard-pill" id="btn-toggle-dashboard" title="Open Dynamic Metrics & Analytics">
+        <span class="live-indicator-dot"></span>
+        <span id="nav-ops-count">0</span> Ops
+      </button>
+      <button type="button" class="mobile-nav-toggle" id="mobile-nav-toggle" aria-label="Toggle Navigation">
+        ☰
+      </button>
+    </div>
+  </header>
+
+  <!-- Main Observatory Container -->
+  <main class="observatory-main">
+
+    <!-- ========================================================
+         PAGE 1: LANDING PAGE & HERO
+         ======================================================== -->
+    <section id="view-home" class="view-section active-view">
+      <div class="hero-container">
+        <div class="hero-content">
+          <div class="hero-badge">
+            <span>CSA1312 CAPSTONE RESEARCH</span> • <span>THEORY OF COMPUTATION</span>
+          </div>
+          <h1 class="hero-heading">
+            Discover the Mathematics Behind <span class="hero-heading-gradient">Formal Languages</span>
+          </h1>
+          <p class="hero-lead">
+            An automated closure property verification observatory. Test Regular Languages with product automata, construct Context-Free Grammars, simulate string traces, and explore mathematical counterexamples when closure fails.
+          </p>
+          <div class="hero-cta-group">
+            <button type="button" class="btn btn-primary" onclick="App.navigateTo('rl-lab')">
+              <span>Launch RL Lab</span> <span class="btn-arrow">→</span>
+            </button>
+            <button type="button" class="btn btn-violet" onclick="App.navigateTo('cfg-lab')">
+              <span>CFG Closure Lab</span>
+            </button>
+            <button type="button" class="btn btn-outline" onclick="App.navigateTo('visualizer')">
+              <span>Visualizer Studio</span>
+            </button>
+            <button type="button" class="btn btn-outline" onclick="App.navigateTo('counterexamples')">
+              <span>Counterexamples</span>
+            </button>
+          </div>
+          <div class="hero-meta-stats">
+            <div class="meta-stat-item">
+              <span class="meta-stat-val" id="hero-stat-total">0</span>
+              <span class="meta-stat-lbl">Verified Ops</span>
+            </div>
+            <div class="meta-stat-item">
+              <span class="meta-stat-val">5</span>
+              <span class="meta-stat-lbl">RL Operations</span>
+            </div>
+            <div class="meta-stat-item">
+              <span class="meta-stat-val">100%</span>
+              <span class="meta-stat-lbl">Rigorous Proofs</span>
+            </div>
+            <div class="meta-stat-item">
+              <span class="meta-stat-val">O(m·n)</span>
+              <span class="meta-stat-lbl">Product State Space</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Interactive Automaton Live Demo Card -->
+        <div class="hero-visual-card">
+          <div class="hero-card-header">
+            <div class="hero-card-title">
+              <span>✦</span> LIVE OBSERVATORY PROTOTYPE: PARITY DFA
+            </div>
+            <span class="result-badge badge-cyan">Interactive</span>
+          </div>
+          <div class="hero-interactive-stage" id="hero-interactive-stage">
+            <!-- Rendered by visualizer -->
+          </div>
+          <div class="hero-interactive-controls">
+            <input type="text" id="hero-test-input" class="hero-input-field" placeholder="Try binary string (e.g. 1011, 001)..." value="1010">
+            <button type="button" class="btn btn-primary btn-sm" id="btn-hero-sim">
+              <span>Simulate</span>
+            </button>
+          </div>
+          <div id="hero-sim-verdict" style="margin-top: 0.6rem; font-family: var(--font-mono); font-size: 0.8rem; color: var(--cyan);">
+            Target: Accepts strings with even parity of '1's.
+          </div>
+        </div>
+      </div>
+
+      <!-- Feature Highlights Grid -->
+      <div class="features-grid">
+        <div class="feature-card" onclick="App.navigateTo('rl-lab')">
+          <div class="feature-icon-box">⚙</div>
+          <h3 class="feature-title">Regular Language Analyzer</h3>
+          <p class="feature-desc">
+            Construct and verify DFAs. Perform product constructions for Union and Intersection, complete automata with dead states for Complement, and determinize Concatenation and Kleene Star.
+          </p>
+          <span class="feature-link-btn">Open Module 1 →</span>
+        </div>
+
+        <div class="feature-card" onclick="App.navigateTo('cfg-lab')">
+          <div class="feature-icon-box">☵</div>
+          <h3 class="feature-title">Context-Free Grammar Analyzer</h3>
+          <p class="feature-desc">
+            Construct union and concatenation grammars with fresh start variables. Verify theoretical closure properties, examine intersection with regular sets, and understand decidability boundaries.
+          </p>
+          <span class="feature-link-btn">Open Module 2 →</span>
+        </div>
+
+        <div class="feature-card" onclick="App.navigateTo('counterexamples')">
+          <div class="feature-icon-box">⚠</div>
+          <h3 class="feature-title">Counterexample Explorer</h3>
+          <p class="feature-desc">
+            Deep dive into why closure fails. Explore how the intersection of CFLs L₁={aⁱbⁱcʲ} and L₂={aⁱbʲcʲ} yields the non-CFL {aⁿbⁿcⁿ} with interactive Pumping Lemma step-by-step proofs.
+          </p>
+          <span class="feature-link-btn">Explore Proofs →</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================================
+         PAGE 2: REGULAR LANGUAGE LAB (MODULE 1)
+         ======================================================== -->
+    <section id="view-rl-lab" class="view-section">
+      <div class="section-header-block">
+        <span class="section-tag">Module 1 • Deterministic Finite Automata</span>
+        <h2 class="section-title">Regular Language Operations & Verification</h2>
+        <p class="section-subtitle">
+          Configure two input automata (or load a curated classic preset). Execute Product Construction, State Inversion, or Powerset Determinization. Language Lab automatically inspects completeness, inserts trap states where necessary, and verifies regularity.
+        </p>
+      </div>
+
+      <!-- Presets Shelf -->
+      <div class="presets-shelf">
+        <span class="presets-label">⚡ QUICK PRESETS:</span>
+        <button type="button" class="preset-chip" onclick="App.loadRLPreset('preset1')">Even 0s vs Ends with 1</button>
+        <button type="button" class="preset-chip" onclick="App.loadRLPreset('preset2')">Divisible by 2 vs Divisible by 3</button>
+        <button type="button" class="preset-chip" onclick="App.loadRLPreset('preset3')">Starts with 'a' vs Ends with 'b'</button>
+        <button type="button" class="preset-chip" onclick="App.loadRLPreset('preset4')">Contains '01' vs Odd Length</button>
+      </div>
+
+      <!-- Automata Editors Grid -->
+      <div class="automata-editor-grid">
+        <!-- Automaton A -->
+        <div class="automaton-input-card glass-panel">
+          <div class="card-title-bar">
+            <h3><span>✦</span> Language A (M₁)</h3>
+            <span class="result-badge badge-cyan" id="badge-dfa-a-status">Valid DFA</span>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="rl-a-name">Automaton Name</label>
+            <input type="text" id="rl-a-name" class="form-input" value="L1_EvenZeros">
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="rl-a-states">States Q (comma separated)</label>
+            <input type="text" id="rl-a-states" class="form-input" value="q0, q1">
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="rl-a-alphabet">Alphabet Σ (comma separated)</label>
+            <input type="text" id="rl-a-alphabet" class="form-input" value="0, 1">
+          </div>
+
+          <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem;">
+            <div class="form-group">
+              <label class="form-label" for="rl-a-start">Start State (q₀)</label>
+              <input type="text" id="rl-a-start" class="form-input" value="q0">
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="rl-a-final">Final States F</label>
+              <input type="text" id="rl-a-final" class="form-input" value="q0">
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="rl-a-transitions">Transition Table δ (format: state, symbol -> target)</label>
+            <textarea id="rl-a-transitions" class="form-textarea">q0, 0 -> q1
+q0, 1 -> q0
+q1, 0 -> q0
+q1, 1 -> q1</textarea>
+            <div class="form-help">Tip: Missing transitions will automatically trigger dead/trap state insertion.</div>
+          </div>
+        </div>
+
+        <!-- Automaton B -->
+        <div class="automaton-input-card glass-panel">
+          <div class="card-title-bar">
+            <h3><span>✦</span> Language B (M₂)</h3>
+            <span class="result-badge badge-violet" id="badge-dfa-b-status">Valid DFA</span>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="rl-b-name">Automaton Name</label>
+            <input type="text" id="rl-b-name" class="form-input" value="L2_EndsWithOne">
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="rl-b-states">States Q (comma separated)</label>
+            <input type="text" id="rl-b-states" class="form-input" value="s0, s1">
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="rl-b-alphabet">Alphabet Σ (comma separated)</label>
+            <input type="text" id="rl-b-alphabet" class="form-input" value="0, 1">
+          </div>
+
+          <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem;">
+            <div class="form-group">
+              <label class="form-label" for="rl-b-start">Start State (q₀)</label>
+              <input type="text" id="rl-b-start" class="form-input" value="s0">
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="rl-b-final">Final States F</label>
+              <input type="text" id="rl-b-final" class="form-input" value="s1">
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="rl-b-transitions">Transition Table δ (format: state, symbol -> target)</label>
+            <textarea id="rl-b-transitions" class="form-textarea">s0, 0 -> s0
+s0, 1 -> s1
+s1, 0 -> s0
+s1, 1 -> s1</textarea>
+            <div class="form-help">Tip: Used for binary operations (Union, Intersection, Concatenation).</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Operations Selector Ribbon -->
+      <div class="operations-ribbon">
+        <div class="ribbon-title">
+          <span>⚙</span> CHOOSE CLOSURE OPERATION TO VERIFY:
+        </div>
+        <div class="operations-buttons-grid">
+          <button type="button" class="op-btn" id="btn-op-union" onclick="App.executeRLOperation('UNION')">
+            <span class="op-symbol">A ∪ B</span>
+            <span class="op-name">UNION</span>
+          </button>
+          <button type="button" class="op-btn" id="btn-op-intersection" onclick="App.executeRLOperation('INTERSECTION')">
+            <span class="op-symbol">A ∩ B</span>
+            <span class="op-name">INTERSECTION</span>
+          </button>
+          <button type="button" class="op-btn" id="btn-op-concat" onclick="App.executeRLOperation('CONCATENATION')">
+            <span class="op-symbol">A · B</span>
+            <span class="op-name">CONCATENATION</span>
+          </button>
+          <button type="button" class="op-btn" id="btn-op-complement" onclick="App.executeRLOperation('COMPLEMENT')">
+            <span class="op-symbol">A'</span>
+            <span class="op-name">COMPLEMENT (A)</span>
+          </button>
+          <button type="button" class="op-btn" id="btn-op-star" onclick="App.executeRLOperation('KLEENE_STAR')">
+            <span class="op-symbol">A*</span>
+            <span class="op-name">KLEENE STAR (A)</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Result Card -->
+      <div id="rl-operation-result" class="operation-result-section glass-panel">
+        <div class="result-card-header">
+          <div class="result-title-group">
+            <h3 id="result-op-title" style="font-size: 1.3rem; font-weight: 800; color: #fff;">Resulting Automaton</h3>
+            <span class="result-badge badge-emerald" id="result-regular-badge">IS REGULAR (CLOSED)</span>
+          </div>
+          <button type="button" class="btn btn-outline btn-sm" id="btn-send-to-studio" onclick="App.openResultInStudio()">
+            <span>✦ View in Studio</span>
+          </button>
+        </div>
+
+        <div class="result-explanation-box" id="result-explanation-text">
+          <!-- Mathematical explanation rendered here -->
+        </div>
+
+        <!-- Resulting 5-Tuple Definition -->
+        <div class="result-tuples-grid">
+          <div class="tuple-cell">
+            <div class="tuple-label">States Set Q</div>
+            <div class="tuple-value" id="res-tuple-states">-</div>
+          </div>
+          <div class="tuple-cell">
+            <div class="tuple-label">Alphabet Σ</div>
+            <div class="tuple-value" id="res-tuple-alphabet">-</div>
+          </div>
+          <div class="tuple-cell">
+            <div class="tuple-label">Start State q₀</div>
+            <div class="tuple-value" id="res-tuple-start">-</div>
+          </div>
+          <div class="tuple-cell">
+            <div class="tuple-label">Final States F</div>
+            <div class="tuple-value" id="res-tuple-final">-</div>
+          </div>
+        </div>
+
+        <!-- Resulting Transitions -->
+        <div class="form-group">
+          <label class="form-label">Resulting Transition Function δ</label>
+          <pre id="res-transitions-list" style="background: #080d1a; border: 1px solid var(--border-subtle); border-radius: var(--radius-sm); padding: 1rem; font-family: var(--font-mono); font-size: 0.85rem; max-height: 180px; overflow-y: auto; color: #38bdf8;"></pre>
+        </div>
+
+        <!-- Interactive String Simulator for Result DFA -->
+        <div class="simulation-console-card">
+          <div class="card-title-bar" style="margin-bottom: 0.8rem; padding-bottom: 0.4rem;">
+            <h4 style="font-size: 0.95rem; font-weight: 700; color: #fff;">
+              <span>▶</span> Test String Acceptance on Resulting DFA
+            </h4>
+            <span style="font-size: 0.75rem; color: var(--text-dim); font-family: var(--font-mono);">Step-by-step verification</span>
+          </div>
+
+          <div class="sim-input-row">
+            <input type="text" id="sim-test-string" class="form-input" placeholder="Enter string (e.g. 1001, 10, or leave blank for ε)..." value="1001" style="max-width: 400px;">
+            <button type="button" class="btn btn-primary btn-sm" onclick="App.runStringSimulation()">
+              <span>Execute Trace</span>
+            </button>
+            <button type="button" class="btn btn-outline btn-sm" onclick="App.clearSimulationTrace()">
+              <span>Clear</span>
+            </button>
+          </div>
+
+          <div id="sim-verdict-box" style="display: none;"></div>
+
+          <div class="sim-trace-table-wrapper" id="sim-trace-wrapper" style="display: none;">
+            <table class="sim-table">
+              <thead>
+                <tr>
+                  <th>Step</th>
+                  <th>Current State</th>
+                  <th>Read Symbol</th>
+                  <th>Next State δ(q, a)</th>
+                  <th>Status</th>
+                </tr>
+              </thead>
+              <tbody id="sim-trace-tbody"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================================
+         PAGE 3: DFA VISUALIZATION STUDIO
+         ======================================================== -->
+    <section id="view-visualizer" class="view-section">
+      <div class="section-header-block">
+        <span class="section-tag">Interactive Graphics Studio</span>
+        <h2 class="section-title">Automata Visualizer & String Stepper</h2>
+        <p class="section-subtitle">
+          Interactive SVG graph editor. Drag nodes to customize layout, examine start incoming indicators, inspect double-circle accept states, and step through string traces with active state pulsating glows.
+        </p>
+      </div>
+
+      <div class="studio-layout-grid">
+        <!-- SVG Canvas Viewport -->
+        <div class="studio-canvas-container">
+          <div class="studio-toolbar">
+            <div class="toolbar-group">
+              <span style="font-family: var(--font-mono); font-size: 0.8rem; font-weight: 700; color: var(--cyan);" id="studio-machine-title">
+                Automaton Visualizer
+              </span>
+            </div>
+            <div class="toolbar-group">
+              <button type="button" class="btn btn-outline btn-sm" onclick="App.studioRelayout()" title="Rearrange node positions automatically">
+                ↺ Auto Layout
+              </button>
+              <button type="button" class="btn btn-outline btn-sm" onclick="App.studioExportSVG()" title="Export clean SVG image">
+                ↓ Export SVG
+              </button>
+            </div>
+          </div>
+
+          <div class="studio-viewport" id="studio-viewport-container">
+            <!-- Rendered by visualizer.js -->
+          </div>
+        </div>
+
+        <!-- Studio Control Sidebar -->
+        <div class="studio-sidebar">
+          <!-- Playback Controls -->
+          <div class="studio-panel">
+            <div class="card-title-bar" style="margin-bottom: 0.6rem; padding-bottom: 0.4rem;">
+              <h4 style="font-size: 0.92rem; font-weight: 700; color: #fff;">Simulation Stepper</h4>
+              <span class="result-badge badge-cyan" id="studio-step-counter">0 / 0</span>
+            </div>
+
+            <div class="form-group" style="margin-bottom: 0.6rem;">
+              <label class="form-label">Simulation Input String</label>
+              <input type="text" id="studio-string-input" class="form-input" placeholder="Type string..." value="1001">
+            </div>
+
+            <button type="button" class="btn btn-primary btn-sm" style="width: 100%; margin-bottom: 0.6rem;" onclick="App.studioStartSimulation()">
+              <span>Load String for Stepping</span>
+            </button>
+
+            <div class="playback-controls-grid">
+              <button type="button" class="btn-icon-square" id="btn-sim-prev" onclick="App.studioStepBack()" title="Step Backward">⏮</button>
+              <button type="button" class="btn-icon-square" id="btn-sim-play" onclick="App.studioTogglePlay()" title="Play / Pause">▶</button>
+              <button type="button" class="btn-icon-square" id="btn-sim-next" onclick="App.studioStepForward()" title="Step Forward">⏭</button>
+              <button type="button" class="btn-icon-square" id="btn-sim-reset" onclick="App.studioReset()" title="Reset">↺</button>
+            </div>
+
+            <div class="trace-step-card" id="studio-active-step-info">
+              <div class="trace-step-header">
+                <span>Step <span id="studio-step-num">0</span></span>
+                <span id="studio-step-state-badge">Start</span>
+              </div>
+              <div id="studio-step-desc" style="color: var(--text-muted); font-size: 0.78rem;">
+                Ready to simulate. Click Play or Step Forward.
+              </div>
+            </div>
+          </div>
+
+          <!-- Studio Legend -->
+          <div class="studio-panel">
+            <h4 style="font-size: 0.88rem; font-weight: 700; color: #fff; margin-bottom: 0.5rem;">Visual Notation</h4>
+            <div class="legend-list">
+              <div class="legend-item">
+                <span class="legend-marker start"></span>
+                <span>Incoming Arrow: Initial State (q₀)</span>
+              </div>
+              <div class="legend-item">
+                <span class="legend-marker normal"></span>
+                <span>Single Ring: Non-Accept State</span>
+              </div>
+              <div class="legend-item">
+                <span class="legend-marker accept"></span>
+                <span>Double Ring: Final / Accept State (F)</span>
+              </div>
+              <div class="legend-item">
+                <span class="legend-marker dead"></span>
+                <span>Crimson Stroke: Trap / Dead State</span>
+              </div>
+              <div class="legend-item">
+                <span style="font-family: var(--font-mono); color: var(--cyan); font-weight: 700;">Drag Node:</span>
+                <span>Click & drag circles to reposition</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================================
+         PAGE 4: CONTEXT-FREE GRAMMAR LAB (MODULE 2)
+         ======================================================== -->
+    <section id="view-cfg-lab" class="view-section">
+      <div class="section-header-block">
+        <span class="section-tag">Module 2 • Context-Free Languages</span>
+        <h2 class="section-title">CFL Closure Property Tests & Counterexamples</h2>
+        <p class="section-subtitle">
+          Constructive algorithms for Union and Concatenation via fresh non-terminals, alongside rigorous theoretical disproofs and counterexamples for general Intersection and Complement.
+        </p>
+      </div>
+
+      <!-- CFL Theoretical Closure Summary Table -->
+      <div class="cfl-summary-table-card">
+        <div class="card-title-bar">
+          <h3><span>✦</span> Formal Closure Properties of Context-Free Languages</h3>
+          <span class="result-badge badge-violet">Theoretical Reference</span>
+        </div>
+        <table class="cfl-table">
+          <thead>
+            <tr>
+              <th>Operation</th>
+              <th>Status</th>
+              <th>Verification Method</th>
+              <th>Formal Explanation</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Union (L₁ ∪ L₂)</strong></td>
+              <td><span class="badge-closed">CLOSED</span></td>
+              <td>Constructive Grammar</td>
+              <td>Introduce fresh start symbol S_new → S₁ | S₂. Always preserves context-freeness.</td>
+            </tr>
+            <tr>
+              <td><strong>Concatenation (L₁ · L₂)</strong></td>
+              <td><span class="badge-closed">CLOSED</span></td>
+              <td>Constructive Grammar</td>
+              <td>Introduce fresh start symbol S_new → S₁ S₂. Always preserves context-freeness.</td>
+            </tr>
+            <tr>
+              <td><strong>Kleene Star (L*)</strong></td>
+              <td><span class="badge-closed">CLOSED</span></td>
+              <td>Constructive Grammar</td>
+              <td>Introduce fresh start symbol S_new → S_new S₁ | ε.</td>
+            </tr>
+            <tr>
+              <td><strong>Intersection (L₁ ∩ L₂)</strong></td>
+              <td><span class="badge-not-closed">NOT CLOSED</span></td>
+              <td>Pumping Lemma Disproof</td>
+              <td>Not closed in general. E.g., {aⁱbⁱcʲ} ∩ {aⁱbʲcʲ} = {aⁿbⁿcⁿ} (Non-CFL).</td>
+            </tr>
+            <tr>
+              <td><strong>Complement (L̄)</strong></td>
+              <td><span class="badge-not-closed">NOT CLOSED</span></td>
+              <td>De Morgan Indirect Proof</td>
+              <td>If closed, De Morgan L₁ ∩ L₂ = (L₁̄ ∪ L₂̄)̄ would force intersection closure!</td>
+            </tr>
+            <tr>
+              <td><strong>L_cfl ∩ L_reg</strong></td>
+              <td><span class="badge-special">CLOSED (Special)</span></td>
+              <td>PDA × DFA Product</td>
+              <td>Intersection of a CFL with a Regular Language IS ALWAYS Context-Free.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <!-- Presets for CFG -->
+      <div class="presets-shelf">
+        <span class="presets-label">⚡ GRAMMAR PRESETS:</span>
+        <button type="button" class="preset-chip" onclick="App.loadCFGPreset('cfg1')">Equal a's & b's vs Equal c's & d's</button>
+        <button type="button" class="preset-chip" onclick="App.loadCFGPreset('cfg2')">Canonical Counterexample ({aⁱbⁱcʲ} & {aⁱbʲcʲ})</button>
+        <button type="button" class="preset-chip" onclick="App.loadCFGPreset('cfg3')">Palindromes vs Even Length</button>
+        <button type="button" class="preset-chip" onclick="App.loadCFGPreset('cfg4')">Balanced Parentheses</button>
+      </div>
+
+      <!-- Grammar Editors Grid -->
+      <div class="cfg-editor-grid">
+        <div class="glass-panel">
+          <div class="card-title-bar">
+            <h3><span>✦</span> Context-Free Grammar G₁</h3>
+            <span class="result-badge badge-cyan">Grammar 1</span>
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="cfg-a-text">Production Rules (e.g. S -> a S b | ε)</label>
+            <textarea id="cfg-a-text" class="form-textarea" style="min-height: 140px;">S -> a S b | ε</textarea>
+            <div class="form-help">Variables are inferred from LHS. Terminals are inferred from derivation symbols.</div>
+          </div>
+        </div>
+
+        <div class="glass-panel">
+          <div class="card-title-bar">
+            <h3><span>✦</span> Context-Free Grammar G₂</h3>
+            <span class="result-badge badge-violet">Grammar 2</span>
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="cfg-b-text">Production Rules (e.g. T -> c T d | ε)</label>
+            <textarea id="cfg-b-text" class="form-textarea" style="min-height: 140px;">T -> c T d | ε</textarea>
+            <div class="form-help">Used for binary operations (Union, Concatenation, Intersection).</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- CFG Operations Ribbon -->
+      <div class="operations-ribbon">
+        <div class="ribbon-title">
+          <span>☵</span> CHOOSE CFL OPERATION TO VERIFY:
+        </div>
+        <div class="operations-buttons-grid" style="grid-template-columns: repeat(4, 1fr);">
+          <button type="button" class="op-btn" onclick="App.executeCFGOperation('UNION')">
+            <span class="op-symbol">G₁ ∪ G₂</span>
+            <span class="op-name">UNION</span>
+          </button>
+          <button type="button" class="op-btn" onclick="App.executeCFGOperation('CONCATENATION')">
+            <span class="op-symbol">G₁ · G₂</span>
+            <span class="op-name">CONCATENATION</span>
+          </button>
+          <button type="button" class="op-btn" onclick="App.executeCFGOperation('INTERSECTION')">
+            <span class="op-symbol">G₁ ∩ G₂</span>
+            <span class="op-name">INTERSECTION (ANALYSIS)</span>
+          </button>
+          <button type="button" class="op-btn" onclick="App.executeCFGOperation('COMPLEMENT')">
+            <span class="op-symbol">G₁'</span>
+            <span class="op-name">COMPLEMENT (ANALYSIS)</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- CFG Result Section -->
+      <div id="cfg-operation-result" class="operation-result-section glass-panel">
+        <div class="result-card-header">
+          <div class="result-title-group">
+            <h3 id="cfg-result-title" style="font-size: 1.3rem; font-weight: 800; color: #fff;">CFL Verification Outcome</h3>
+            <span class="result-badge badge-emerald" id="cfg-result-badge">CLOSED</span>
+          </div>
+        </div>
+
+        <div class="result-explanation-box" id="cfg-explanation-box">
+          <!-- Populated by App.js -->
+        </div>
+
+        <div id="cfg-constructed-grammar-container">
+          <h4 style="font-size: 0.95rem; font-weight: 700; color: #fff; margin-bottom: 0.5rem;">Resulting Constructed Grammar Rules</h4>
+          <div class="grammar-code-box" id="cfg-result-rules"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================================
+         PAGE 5: COUNTEREXAMPLE EXPLORER
+         ======================================================== -->
+    <section id="view-counterexamples" class="view-section">
+      <div class="section-header-block">
+        <span class="section-tag">Interactive Disproof Studio</span>
+        <h2 class="section-title">When Closure Fails: Canonical Counterexamples</h2>
+        <p class="section-subtitle">
+          Explore why Context-Free Languages fail intersection and complement. Walk through step-by-step Pumping Lemma proofs and partition simulations showing how a single pushdown stack cannot verify three coordinated counts.
+        </p>
+      </div>
+
+      <div class="counterexample-showcase">
+        <!-- Main Counterexample Card: Intersection -->
+        <div class="math-proof-card">
+          <div class="card-title-bar">
+            <h3><span>⚠</span> Counterexample 1: Non-Closure Under Intersection</h3>
+            <span class="result-badge badge-rose">Not Closed</span>
+          </div>
+
+          <div class="math-formula-banner">
+            <div class="formula-display">
+              <span class="formula-highlight">L₁ = { aⁱ bⁱ cʲ | i, j ≥ 0 }</span> ∩ <span class="formula-highlight">L₂ = { aⁱ bʲ cʲ | i, j ≥ 0 }</span>
+              <br>
+              = <span class="formula-violates">L₃ = { aⁿ bⁿ cⁿ | n ≥ 0 } ∉ CFL</span>
+            </div>
+          </div>
+
+          <p style="color: var(--text-muted); font-size: 0.95rem; line-height: 1.6; margin-bottom: 1.5rem;">
+            Both L₁ and L₂ are context-free languages: a Pushdown Automaton for L₁ pushes a's onto its stack and pops them for each b, then ignores c's. A PDA for L₂ ignores a's and matches b's with c's. However, their intersection requires the number of a's, b's, and c's to all be strictly equal.
+          </p>
+
+          <!-- Interactive Pumping Lemma Partition Simulator -->
+          <div class="pumping-lemma-studio">
+            <h4 style="font-size: 0.95rem; font-weight: 700; color: var(--cyan); margin-bottom: 0.6rem;">
+              <span>✦</span> Interactive Pumping Lemma Simulator for { aⁿ bⁿ cⁿ }
+            </h4>
+            <div class="pumping-input-row">
+              <div>
+                <label class="form-label" for="pl-n-val">Pumping Length n (or p):</label>
+                <input type="number" id="pl-n-val" class="form-input" min="2" max="6" value="3" style="width: 90px;" onchange="App.updatePumpingVisualizer()">
+              </div>
+              <div style="flex: 1;">
+                <label class="form-label">Pump Multiplier i (uvⁱxyⁱz):</label>
+                <div style="display: flex; gap: 0.5rem;">
+                  <button type="button" class="btn btn-outline btn-sm" onclick="App.setPumpI(0)">i = 0 (Pumping Down)</button>
+                  <button type="button" class="btn btn-outline btn-sm active" id="btn-pump-1" onclick="App.setPumpI(1)">i = 1 (Original)</button>
+                  <button type="button" class="btn btn-outline btn-sm" onclick="App.setPumpI(2)">i = 2 (Pumping Up)</button>
+                  <button type="button" class="btn btn-outline btn-sm" onclick="App.setPumpI(3)">i = 3 (Pumping Up)</button>
+                </div>
+              </div>
+            </div>
+
+            <!-- Tape Representation of String Partition -->
+            <div class="partition-tape-wrapper" id="pl-tape-container">
+              <!-- Rendered by App.js -->
+            </div>
+
+            <div id="pl-verdict-banner" class="verdict-banner verdict-rejected" style="margin-top: 1rem;">
+              <!-- Dynamic contradiction explanation -->
+            </div>
+          </div>
+
+          <!-- Step-by-Step Mathematical Steps -->
+          <div class="steps-timeline">
+            <div class="step-item">
+              <span class="step-bullet">1</span>
+              <div class="step-card-content">
+                <div class="step-title">Assumption for Contradiction</div>
+                <p style="color: var(--text-muted); font-size: 0.9rem;">
+                  Suppose for contradiction that L₃ = { aⁿ bⁿ cⁿ | n ≥ 0 } is context-free. Then by the CFL Pumping Lemma, there exists a pumping length p ≥ 1.
+                </p>
+              </div>
+            </div>
+
+            <div class="step-item">
+              <span class="step-bullet">2</span>
+              <div class="step-card-content">
+                <div class="step-title">Choice of String s ∈ L₃</div>
+                <p style="color: var(--text-muted); font-size: 0.9rem;">
+                  Choose string s = aᵖ bᵖ cᵖ. Since |s| = 3p ≥ p, s can be partitioned into s = uvxyz satisfying:
+                  <br>
+                  • |vxy| ≤ p
+                  <br>
+                  • |vy| ≥ 1
+                  <br>
+                  • u vⁱ x yⁱ z ∈ L₃ for all i ≥ 0.
+                </p>
+              </div>
+            </div>
+
+            <div class="step-item">
+              <span class="step-bullet">3</span>
+              <div class="step-card-content">
+                <div class="step-title">Exhaustive Case Analysis on Substring vxy</div>
+                <p style="color: var(--text-muted); font-size: 0.9rem;">
+                  Because |vxy| ≤ p, the contiguous substring vxy cannot span from the a's all the way to the c's (it is too short to contain both a's and c's simultaneously).
+                  <br>
+                  • <strong>Case 1:</strong> vxy contains only a's (or only b's, or only c's). Pumping v and y changes the count of that single symbol while leaving the others unchanged. The resulting string has unequal counts!
+                  <br>
+                  • <strong>Case 2:</strong> vxy spans across a's and b's. Then it contains no c's. Pumping increases the count of a's or b's, but the number of c's remains p. Hence the string does not have equal counts!
+                  <br>
+                  • <strong>Case 3:</strong> vxy spans across b's and c's. Then it contains no a's. Pumping leaves the number of a's at p while changing b's and c's.
+                </p>
+              </div>
+            </div>
+
+            <div class="step-item">
+              <span class="step-bullet">4</span>
+              <div class="step-card-content">
+                <div class="step-title">Conclusion & Formal Contradiction</div>
+                <p style="color: var(--text-muted); font-size: 0.9rem;">
+                  In every possible partition, uv²xy²z ∉ L₃. This contradicts the Pumping Lemma! Therefore, L₁ ∩ L₂ is not context-free, proving CFLs are NOT closed under intersection.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- De Morgan Proof Card: Complement -->
+        <div class="math-proof-card">
+          <div class="card-title-bar">
+            <h3><span>⚠</span> Counterexample 2: Non-Closure Under Complement</h3>
+            <span class="result-badge badge-rose">Not Closed</span>
+          </div>
+
+          <div class="math-formula-banner">
+            <div class="formula-display">
+              <span class="formula-highlight">L₁ ∩ L₂</span> = <span class="formula-violates">Complement( Complement(L₁) ∪ Complement(L₂) )</span>
+            </div>
+          </div>
+
+          <p style="color: var(--text-muted); font-size: 0.95rem; line-height: 1.6; margin-bottom: 1.2rem;">
+            If Context-Free Languages were closed under complement:
+            <br>
+            1. For any CFLs L₁ and L₂, their complements L₁̄ and L₂̄ would be context-free.
+            <br>
+            2. Since CFLs are closed under union, L₁̄ ∪ L₂̄ would be context-free.
+            <br>
+            3. Taking the complement again, (L₁̄ ∪ L₂̄)̄ would also have to be context-free.
+            <br>
+            4. But by De Morgan's Law, (L₁̄ ∪ L₂̄)̄ = L₁ ∩ L₂.
+            <br>
+            5. This would falsely imply CFLs are closed under intersection, which is known to be false!
+            <br>
+            <strong>Conclusion:</strong> Context-Free Languages cannot be closed under complement.
+          </p>
+
+          <div class="result-explanation-box">
+            <strong>Bonus Non-CFL Language:</strong> Consider the language of identical repetitions L_dup = { w w | w ∈ {a, b}* }. L_dup is provably non-context-free. Fascinatingly, its complement L_dup' (strings that are NOT of form ww) IS context-free! Hence, taking the complement of a CFL (L_dup') yields a non-CFL (L_dup).
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================================
+         PAGE 6: LEARNING CENTER & 10-QUESTION QUIZ
+         ======================================================== -->
+    <section id="view-learn" class="view-section">
+      <div class="section-header-block">
+        <span class="section-tag">Formal Theory Academy</span>
+        <h2 class="section-title">Foundations of Automata & Closure Properties</h2>
+        <p class="section-subtitle">
+          Comprehensive, beginner-friendly mathematical foundations covering Chomsky hierarchy language classes, machine models, closure theorems, and interactive self-assessments.
+        </p>
+      </div>
+
+      <!-- Theory Modules Grid -->
+      <div class="learn-grid">
+        <div class="learn-card">
+          <div class="learn-topic-header">
+            <div class="topic-icon">01</div>
+            <h3 style="font-size: 1.15rem; color: #fff;">What are Regular Languages?</h3>
+          </div>
+          <p style="color: var(--text-muted); font-size: 0.92rem;">
+            A Regular Language is a formal language that can be recognized by a Finite Automaton (DFA or NFA) or described by a Regular Expression. They possess finite memory and represent Type-3 languages in the Chomsky hierarchy.
+          </p>
+          <div class="learn-math-block">
+            M = (Q, Σ, δ, q₀, F)
+            <br>
+            δ : Q × Σ → Q (Deterministic Transition Function)
+          </div>
+          <p style="color: var(--text-dim); font-size: 0.85rem;">
+            <strong>Example:</strong> L = { w ∈ {0, 1}* | w contains an even number of 0s }. Recognizable with just two states (even count, odd count).
+          </p>
+        </div>
+
+        <div class="learn-card">
+          <div class="learn-topic-header">
+            <div class="topic-icon">02</div>
+            <h3 style="font-size: 1.15rem; color: #fff;">What are Context-Free Languages?</h3>
+          </div>
+          <p style="color: var(--text-muted); font-size: 0.92rem;">
+            A Context-Free Language (CFL) is recognized by a Pushdown Automaton (PDA) or generated by a Context-Free Grammar (CFG). PDAs extend finite automata with an unbounded Last-In-First-Out (LIFO) stack.
+          </p>
+          <div class="learn-math-block">
+            G = (V, Σ, R, S)
+            <br>
+            Rules: A → α where A ∈ V and α ∈ (V ∪ Σ)*
+          </div>
+          <p style="color: var(--text-dim); font-size: 0.85rem;">
+            <strong>Example:</strong> L = { aⁿ bⁿ | n ≥ 0 }. The stack pushes each 'a' and pops each 'b', verifying equal counts.
+          </p>
+        </div>
+
+        <div class="learn-card">
+          <div class="learn-topic-header">
+            <div class="topic-icon">03</div>
+            <h3 style="font-size: 1.15rem; color: #fff;">What are Closure Properties?</h3>
+          </div>
+          <p style="color: var(--text-muted); font-size: 0.92rem;">
+            A class of languages is said to be <strong>closed</strong> under an operation (such as union, intersection, or concatenation) if applying that operation to languages in the class always produces a language that remains within the same class.
+          </p>
+          <div class="learn-math-block">
+            ∀ L₁, L₂ ∈ C  ⟹  (L₁ ⊙ L₂) ∈ C
+          </div>
+          <p style="color: var(--text-dim); font-size: 0.85rem;">
+            If even a single counterexample exists where the result leaves the class, the class is NOT closed under that operation.
+          </p>
+        </div>
+
+        <div class="learn-card">
+          <div class="learn-topic-header">
+            <div class="topic-icon">04</div>
+            <h3 style="font-size: 1.15rem; color: #fff;">Product Construction for Automata</h3>
+          </div>
+          <p style="color: var(--text-muted); font-size: 0.92rem;">
+            To simulate two DFAs M₁ and M₂ executing on the same input simultaneously, we construct the Cartesian product of their state spaces.
+          </p>
+          <div class="learn-math-block">
+            Q = Q₁ × Q₂ = { (q₁, q₂) | q₁ ∈ Q₁, q₂ ∈ Q₂ }
+            <br>
+            δ((q₁, q₂), a) = (δ₁(q₁, a), δ₂(q₂, a))
+          </div>
+          <p style="color: var(--text-dim); font-size: 0.85rem;">
+            • For Union: F = { (q₁, q₂) | q₁ ∈ F₁ OR q₂ ∈ F₂ }
+            <br>
+            • For Intersection: F = { (q₁, q₂) | q₁ ∈ F₁ AND q₂ ∈ F₂ }
+          </p>
+        </div>
+      </div>
+
+      <!-- 10-Question Interactive Quiz Container -->
+      <div id="quiz-mount-point">
+        <!-- Rendered by quiz.js -->
+      </div>
+    </section>
+
+    <!-- ========================================================
+         PAGE 7: ABOUT PROJECT (CAPSTONE METADATA)
+         ======================================================== -->
+    <section id="view-about" class="view-section">
+      <div class="section-header-block">
+        <span class="section-tag">Project Documentation & Academic Credentials</span>
+        <h2 class="section-title">Automated Closure Property Verification Tool Based on RL and CFG</h2>
+        <p class="section-subtitle">
+          Final Year Capstone Project developed for Course Code CSA1312 (Theory of Computation & Automata Theory).
+        </p>
+      </div>
+
+      <div class="academic-meta-card">
+        <div class="academic-grid">
+          <div class="academic-item">
+            <span class="academic-label">Project Title</span>
+            <span class="academic-value highlight">Automated Closure Property Verification Tool</span>
+          </div>
+          <div class="academic-item">
+            <span class="academic-label">Course Code</span>
+            <span class="academic-value">CSA1312</span>
+          </div>
+          <div class="academic-item">
+            <span class="academic-label">Developed By</span>
+            <span class="academic-value" style="color: var(--cyan);">PENUGONDA JEEVAN KUMAR</span>
+          </div>
+          <div class="academic-item">
+            <span class="academic-label">Register Number</span>
+            <span class="academic-value highlight">192472082</span>
+          </div>
+          <div class="academic-item">
+            <span class="academic-label">Faculty Supervisor</span>
+            <span class="academic-value">Dr. PONMANIRAJ SAMBASIVAM</span>
+          </div>
+          <div class="academic-item">
+            <span class="academic-label">Domain</span>
+            <span class="academic-value">Formal Languages & Automata Theory</span>
+          </div>
+          <div class="academic-item">
+            <span class="academic-label">Core Modules</span>
+            <span class="academic-value">RL Lab (M1) & CFG Lab (M2)</span>
+          </div>
+          <div class="academic-item">
+            <span class="academic-label">Architecture</span>
+            <span class="academic-value">Client-Side Modular Engine (Zero External Dependencies)</span>
+          </div>
+        </div>
+
+        <div class="academic-narrative">
+          <div>
+            <h4>1. Aim & Objectives</h4>
+            <p>
+              The primary aim of <strong>Language Lab: The Closure Observatory</strong> is to create a rigorous, interactive, educational software application that automatically verifies and visually demonstrates the closure properties of Regular Languages (RL) and Context-Free Grammars (CFG). The tool bridges theoretical proofs taught in computer science curricula with practical algorithmic execution.
+            </p>
+          </div>
+
+          <div>
+            <h4>2. Problem Statement</h4>
+            <p>
+              Students studying formal languages frequently struggle with abstract algebraic constructions such as DFA Cartesian product machines, subset determinization, and the subtle boundary conditions of the Chomsky hierarchy. Furthermore, many students mistakenly assume that if a language class is not closed under an operation, every instance must fail. This system resolves these pedagogical challenges through automated constructive proofs, step-by-step simulations, and interactive Pumping Lemma counterexamples.
+            </p>
+          </div>
+
+          <div>
+            <h4>3. Architectural Modules</h4>
+            <p>
+              • <strong>Module 1: Regular Language Lab</strong> implements complete DFA validation, dead-state completion, Cartesian product construction for Union and Intersection, State Inversion for Complement, and Powerset (Subset) Construction for Concatenation and Kleene Star.
+              <br>
+              • <strong>Module 2: Context-Free Grammar Lab</strong> constructs valid grammars for Union and Concatenation using fresh non-terminals, while providing formal disproofs and canonical counterexamples for general Intersection and Complement (respecting the undecidable nature of general CFG emptiness).
+              <br>
+              • <strong>Interactive Visualization Studio</strong> leverages responsive SVG rendering with force-directed physics, node drag-and-drop, and animated execution traces.
+            </p>
+          </div>
+
+          <div>
+            <h4>4. Conclusion</h4>
+            <p>
+              Language Lab successfully demonstrates that formal language theory can be experienced interactively without compromising mathematical fidelity. All algorithms execute client-side with zero external dependencies, providing a persistent, responsive, and robust educational workbench.
+            </p>
+          </div>
+
+          <div>
+            <h4>5. Academic References</h4>
+            <ol class="references-list">
+              <li>Hopcroft, J. E., Motwani, R., & Ullman, J. D. (2006). <em>Introduction to Automata Theory, Languages, and Computation</em> (3rd ed.). Pearson / Addison-Wesley.</li>
+              <li>Sipser, M. (2012). <em>Introduction to the Theory of Computation</em> (3rd ed.). Cengage Learning.</li>
+              <li>Linz, P. (2016). <em>An Introduction to Formal Languages and Automata</em> (6th ed.). Jones & Bartlett Learning.</li>
+              <li>Kozen, D. C. (1997). <em>Automata and Computability</em>. Springer-Verlag.</li>
+            </ol>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ========================================================
+       CENTRAL OBSERVATORY DASHBOARD MODAL
+       ======================================================== -->
+  <div class="dashboard-modal-backdrop" id="dashboard-modal">
+    <div class="dashboard-modal-window">
+      <div class="dash-header">
+        <div class="dash-title-group">
+          <h2><span>📊</span> Observatory Central Metrics & Activity</h2>
+        </div>
+        <button type="button" class="btn-close-modal" id="btn-close-dash" aria-label="Close Dashboard">✕</button>
+      </div>
+
+      <div class="dash-body">
+        <!-- Live Real-Time Counters -->
+        <div class="dash-stats-grid">
+          <div class="dash-stat-card">
+            <span class="dash-stat-num" id="dash-stat-total">0</span>
+            <span class="dash-stat-lbl">Total Operations</span>
+          </div>
+          <div class="dash-stat-card">
+            <span class="dash-stat-num" id="dash-stat-rl" style="color: var(--cyan);">0</span>
+            <span class="dash-stat-lbl">RL Automata Ops</span>
+          </div>
+          <div class="dash-stat-card">
+            <span class="dash-stat-num" id="dash-stat-cfg" style="color: var(--violet);">0</span>
+            <span class="dash-stat-lbl">CFG Closure Tests</span>
+          </div>
+          <div class="dash-stat-card">
+            <span class="dash-stat-num" id="dash-stat-sims" style="color: var(--emerald);">0 / 0</span>
+            <span class="dash-stat-lbl">Accepted / Rejected</span>
+          </div>
+        </div>
+
+        <!-- Activity Feed -->
+        <div class="activity-feed-wrapper">
+          <div class="card-title-bar" style="margin-bottom: 0.5rem; padding-bottom: 0.3rem;">
+            <h4 style="font-size: 0.95rem; font-weight: 700; color: #fff;">Recent Observatory Activity</h4>
+            <button type="button" class="btn btn-outline btn-sm" onclick="App.clearActivityLog()">
+              <span>Clear History</span>
+            </button>
+          </div>
+          <div class="activity-list" id="activity-feed-list">
+            <!-- Populated dynamically by storage.js and App.js -->
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer class="observatory-footer">
+    <div class="footer-inner">
+      <div>
+        <strong>LANGUAGE LAB: THE CLOSURE OBSERVATORY</strong> • Automated Closure Property Verification Tool
+      </div>
+      <div class="footer-academic-meta">
+        CSA1312 Capstone • Penugonda Jeevan Kumar (192472082) • Guided by Dr. Ponmaniraj Sambasivam
+      </div>
+    </div>
+  </footer>
+
+  <!-- Application Scripts (Zero external dependencies) -->
+  <script src="js/storage.js"></script>
+  <script src="js/dfa.js"></script>
+  <script src="js/automata.js"></script>
+  <script src="js/cfg.js"></script>
+  <script src="js/visualizer.js"></script>
+  <script src="js/quiz.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

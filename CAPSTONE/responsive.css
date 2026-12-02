@@ -1,0 +1,148 @@
+/**
+ * LANGUAGE LAB: THE CLOSURE OBSERVATORY
+ * Responsive Media Queries for Mobile, Tablet & Desktop
+ */
+
+@media (max-width: 1200px) {
+  .hero-heading {
+    font-size: 2.7rem;
+  }
+  .features-grid {
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.2rem;
+  }
+  .studio-layout-grid {
+    grid-template-columns: 1fr 300px;
+  }
+  .academic-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 992px) {
+  .hero-container {
+    grid-template-columns: 1fr;
+    gap: 2rem;
+  }
+  .features-grid {
+    grid-template-columns: 1fr;
+  }
+  .automata-editor-grid {
+    grid-template-columns: 1fr;
+  }
+  .cfg-editor-grid {
+    grid-template-columns: 1fr;
+  }
+  .studio-layout-grid {
+    grid-template-columns: 1fr;
+    height: auto;
+  }
+  .studio-canvas-container {
+    height: 480px;
+  }
+  .operations-buttons-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+  .result-tuples-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .learn-grid {
+    grid-template-columns: 1fr;
+  }
+  .dash-stats-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 768px) {
+  .observatory-navbar {
+    padding: 0.75rem 1rem;
+  }
+
+  .mobile-nav-toggle {
+    display: block;
+  }
+
+  .nav-menu {
+    position: fixed;
+    top: 60px;
+    left: 0;
+    right: 0;
+    background: rgba(6, 9, 19, 0.98);
+    backdrop-filter: blur(20px);
+    border-bottom: 1px solid var(--border-subtle);
+    flex-direction: column;
+    padding: 1.5rem 1rem;
+    gap: 0.6rem;
+    display: none;
+    box-shadow: 0 15px 30px rgba(0, 0, 0, 0.8);
+  }
+
+  .nav-menu.open {
+    display: flex;
+  }
+
+  .nav-link {
+    width: 100%;
+    padding: 0.75rem 1rem;
+  }
+
+  .hero-heading {
+    font-size: 2.1rem;
+  }
+
+  .hero-lead {
+    font-size: 1rem;
+  }
+
+  .hero-meta-stats {
+    flex-wrap: wrap;
+    gap: 1.2rem;
+  }
+
+  .operations-buttons-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .quiz-header-card {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 1.2rem;
+  }
+
+  .result-banner {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 1.2rem;
+  }
+
+  .academic-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .footer-inner {
+    flex-direction: column;
+    gap: 1.2rem;
+    text-align: center;
+  }
+}
+
+@media (max-width: 480px) {
+  .operations-buttons-grid {
+    grid-template-columns: 1fr;
+  }
+  .hero-cta-group {
+    flex-direction: column;
+    width: 100%;
+  }
+  .hero-cta-group .btn {
+    width: 100%;
+  }
+  .result-tuples-grid {
+    grid-template-columns: 1fr;
+  }
+  .dash-stats-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
